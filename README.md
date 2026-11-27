@@ -17,7 +17,7 @@ Documentation silently drifts whenever code changes in a Pull Request:
   > *"The default timeout is 30 seconds."*
 * Existing validation tools (`python -m doctest`, `mktestdocs`, `Doc Detective`) **only validate executable code blocks**. They **CANNOT** detect whether explanatory prose, config tables, or tutorial instructions still match reality.
 
-**DocDrift** solves this by performing semantic diff analysis on code changes in a PR, locating affected documentation, and isolating the **exact sentence** that has drifted—with actionable fix suggestions.
+**DocDrift** solves this by  performing semantic diff analysis on code changes in a PR, locating affected documentation, and isolating the **exact sentence** that has drifted—with actionable fix suggestions.
 
 ---
 
@@ -27,7 +27,7 @@ Documentation silently drifts whenever code changes in a Pull Request:
 2. **Four Specialized Semantic Detectors:**
    - 🔢 **Changed Default Values:** Constants (`DEFAULT_TIMEOUT`), dict defaults, function kwargs, YAML/TOML keys, `.env` settings.
    - 🚩 **Renamed Flags & Config Keys:** CLI options (`--old-flag` $\to$ `--new-flag` in argparse, Click, Typer) and renamed configuration keys.
-   - ⚙️ **Changed Function Parameters:** Added/removed parameters and modified default arguments via AST analysis.
+   - ⚙️ **Changed Function  Parameters:** Added/removed parameters and modified default arguments via AST analysis.
    - 🗑️ **Removed Features:** Deleted functions or classes verified to no longer exist in the codebase.
 3. **Smart Natural Language Normalization:** Bridges code and human writing (`DEFAULT_TIMEOUT` $\equiv$ `default_timeout` $\equiv$ `default timeout` $\equiv$ `default-timeout` $\equiv$ `defaultTimeout`).
 4. **False-Alarm Mitigation:** For default value changes, it **only** flags when the **old value** (e.g. `30` or `30s`) actually appears in the documentation sentence.
@@ -36,7 +36,7 @@ Documentation silently drifts whenever code changes in a Pull Request:
 
 ---
 
-## 📁 Project Structure
+## 📁 Project Structure.
 
 ```text
 doc-drift-detector/
