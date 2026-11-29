@@ -4,7 +4,7 @@
 [![Python](https://img.shields.io/badge/python-3.9%20%7C%203.10%20%7C%203.11%20%7C%203.12%20%7C%203.14-blue.svg)]()
 [![License](https://img.shields.io/badge/license-MIT-green.svg)]()
 
-> **Automated Documentation Drift Detection for Pull Requests.**  
+> **Automated Documentation Drift De tection for Pull Requests.**  
 > Catches outdated prose, config tables, default values, renamed flags, and removed features *before* they merge into production.
 
 ---
@@ -25,13 +25,13 @@ Documentation silently drifts whenever code changes in a Pull Request:
 
 1. **Semantic PR Diff Parsing:** Analyzes git diffs (`base...head`) across Python, JavaScript/TypeScript, Go, Rust, Java, YAML, TOML, JSON, and `.env` files.
 2. **Four Specialized Semantic Detectors:**
-   - 🔢 **Changed Default Values:** Constants (`DEFAULT_TIMEOUT`), dict defaults, function kwargs, YAML/TOML keys, `.env` settings.
+   - 🔢 **Changed Default Values:*  Constants (`DEFAULT_TIMEOUT`), dict defaults, function kwargs, YAML/TOML keys, `.env` settings.
    - 🚩 **Renamed Flags & Config Keys:** CLI options (`--old-flag` $\to$ `--new-flag` in argparse, Click, Typer) and renamed configuration keys.
    - ⚙️ **Changed Function  Parameters:** Added/removed parameters and modified default arguments via AST analysis.
    - 🗑️ **Removed Features:** Deleted functions or classes verified to no longer exist in the codebase.
 3. **Smart Natural Language Normalization:** Bridges code and human writing (`DEFAULT_TIMEOUT` $\equiv$ `default_timeout` $\equiv$ `default timeout` $\equiv$ `default-timeout` $\equiv$ `defaultTimeout`).
 4. **False-Alarm Mitigation:** For default value changes, it **only** flags when the **old value** (e.g. `30` or `30s`) actually appears in the documentation sentence.
-5. **Exact Sentence Highlighting:** Extracts and pins the precise faulty sentence and table row.
+5. **Exact Sentence Highlighting:* * Extracts and pins the precise faulty sentence and table row.
 6. **First-Class GitHub Actions Workflow:** Generates inline PR diff annotations (`::error`, `::warning`) and PR Step Summaries.
 
 ---
